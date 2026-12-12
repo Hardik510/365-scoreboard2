@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">365 scoreboard</string>
+    <string name="title_activity_main">365 scoreboard</string>
+    <string name="package_name">com.scoreboard365.app</string>
+    <string name="custom_url_scheme">com.scoreboard365.app</string>
+</resources>
