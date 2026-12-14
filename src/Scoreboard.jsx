@@ -44,6 +44,7 @@ export default function Scoreboard() {
   const [editingRound, setEditingRound] = useState(null); // { index, red, black }
   const [flash, setFlash] = useState(null);
   const [confirmNewGame, setConfirmNewGame] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
 
   const game = games[activeGame];
   const history = computeTotals(game.rounds);
@@ -88,10 +89,25 @@ export default function Scoreboard() {
   };
 
   const startNewGame = () => {
-    const newGame = { id: Date.now(), label: `Game ${games.length + 1}`, rounds: [] };
+    const nextNum = games.reduce((m, g) => Math.max(m, parseInt(g.label.replace(/\D/g, "")) || 0), 0) + 1;
+    const newGame = { id: Date.now(), label: `Game ${nextNum}`, rounds: [] };
     setGames(prev => [...prev, newGame]);
     setActiveGame(games.length);
     setConfirmNewGame(false);
+    setEditingRound(null);
+    setRedInput(""); setBlackInput("");
+  };
+
+  const deleteGame = () => {
+    const remaining = games.filter((_, i) => i !== activeGame);
+    if (remaining.length === 0) {
+      setGames([{ id: Date.now(), label: "Game 1", rounds: [] }]);
+      setActiveGame(0);
+    } else {
+      setGames(remaining);
+      setActiveGame(Math.max(0, activeGame - 1));
+    }
+    setConfirmDelete(false);
     setEditingRound(null);
     setRedInput(""); setBlackInput("");
   };
@@ -122,7 +138,7 @@ export default function Scoreboard() {
       {/* Game Tabs */}
       <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", justifyContent: "center", marginBottom: "1.5rem", width: "100%", maxWidth: "480px" }}>
         {games.map((g, i) => (
-          <button key={g.id} onClick={() => { setActiveGame(i); setEditingRound(null); }} style={{
+          <button key={g.id} onClick={() => { setActiveGame(i); setEditingRound(null); setConfirmDelete(false); }} style={{
             background: i === activeGame ? "#e8e8e8" : "#1a1a1a",
             color: i === activeGame ? "#0d0d0d" : "#555",
             border: `1px solid ${i === activeGame ? "#e8e8e8" : "#2a2a2a"}`,
@@ -249,6 +265,21 @@ export default function Scoreboard() {
 
       <div style={{ marginTop: "1.25rem", fontSize: "0.55rem", color: "#2a2a2a", letterSpacing: "0.2em" }}>
         {game.rounds.length} ROUND{game.rounds.length !== 1 ? "S" : ""} · {game.label.toUpperCase()}
+      </div>
+
+      {/* Delete Game */}
+      <div style={{ marginTop: "1rem", display: "flex", gap: "0.4rem", alignItems: "center", justifyContent: "center" }}>
+        {confirmDelete ? (
+          <>
+            <span style={{ fontSize: "0.6rem", color: "#888" }}>
+              Delete {game.label}{game.rounds.length ? ` and its ${game.rounds.length} round${game.rounds.length !== 1 ? "s" : ""}` : ""}?
+            </span>
+            {btn(deleteGame, "DELETE", "#ff2d2d", "#fff")}
+            {btn(() => setConfirmDelete(false), "CANCEL", "#2a2a2a", "#888")}
+          </>
+        ) : (
+          btn(() => setConfirmDelete(true), "DELETE GAME", "transparent", "#ff2d2d99", { border: "1px solid #ff2d2d30" })
+        )}
       </div>
     </div>
   );
