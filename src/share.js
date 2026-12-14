@@ -1,7 +1,7 @@
 import { teamPlayers } from "./teams.js";
 
 const APP_URL = "https://hardik510.github.io/365-scoreboard2/";
-const MONO = "'Courier New', ui-monospace, Menlo, monospace";
+const MONO = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
 
 function resultText(game, totals, winner) {
   const [t1, t2] = game.teams;
@@ -42,9 +42,9 @@ function drawCard(game, history, totals, winner) {
   ctx.strokeRect(36, 36, W - 72, H - 72);
 
   ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
-  ctx.fillStyle = "#777"; ctx.font = `700 28px ${MONO}`; spaced(ctx, 10);
+  ctx.fillStyle = "#9a9aa2"; ctx.font = `700 28px ${MONO}`; spaced(ctx, 10);
   ctx.fillText("365 SCOREBOARD", W / 2, 120);
-  spaced(ctx, 3); ctx.font = `400 26px ${MONO}`; ctx.fillStyle = "#555";
+  spaced(ctx, 3); ctx.font = `400 26px ${MONO}`; ctx.fillStyle = "#8e8e96";
   const date = new Date().toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
   ctx.fillText(`${game.label.toUpperCase()} · ${date}`, W / 2, 165);
 
@@ -54,12 +54,12 @@ function drawCard(game, history, totals, winner) {
     spaced(ctx, 0);
     ctx.fillStyle = game.teams[winner].color; ctx.font = `900 96px ${MONO}`;
     ctx.fillText(game.teams[winner].name.toUpperCase().slice(0, 14), W / 2, 360, W - 140);
-    ctx.fillStyle = "#bbb"; ctx.font = `400 32px ${MONO}`;
+    ctx.fillStyle = "#c2c2c8"; ctx.font = `400 32px ${MONO}`;
     ctx.fillText(teamPlayers(game.teams[winner]), W / 2, 412, W - 140);
   } else {
-    ctx.fillStyle = "#888"; ctx.font = `700 34px ${MONO}`; spaced(ctx, 12);
+    ctx.fillStyle = "#c2c2c8"; ctx.font = `700 34px ${MONO}`; spaced(ctx, 12);
     ctx.fillText("CURRENT SCORE", W / 2, 300);
-    spaced(ctx, 0); ctx.font = `400 28px ${MONO}`; ctx.fillStyle = "#555";
+    spaced(ctx, 0); ctx.font = `400 28px ${MONO}`; ctx.fillStyle = "#8e8e96";
     ctx.fillText(`FIRST TO ${game.target}`, W / 2, 350);
   }
 
@@ -73,7 +73,7 @@ function drawCard(game, history, totals, winner) {
     ctx.fillText(t.name.toUpperCase().slice(0, 14), x, 530, 400);
     spaced(ctx, 0); ctx.font = `900 120px ${MONO}`;
     ctx.fillText(String(totals[i]), x, 660, 400);
-    ctx.fillStyle = "#777"; ctx.font = `400 24px ${MONO}`;
+    ctx.fillStyle = "#9a9aa2"; ctx.font = `400 24px ${MONO}`;
     ctx.fillText(teamPlayers(t), x, 705, 400);
   });
 
@@ -81,28 +81,28 @@ function drawCard(game, history, totals, winner) {
   const maxRows = 11;
   const rows = history.length > maxRows ? history.slice(-maxRows) : history;
   const top = 800, rowH = 40;
-  ctx.font = `700 22px ${MONO}`; ctx.fillStyle = "#444"; spaced(ctx, 4);
+  ctx.font = `700 22px ${MONO}`; ctx.fillStyle = "#8e8e96"; spaced(ctx, 4);
   ctx.fillText("RND", 250, top); ctx.fillText(t1.name.toUpperCase().slice(0, 8), 470, top); ctx.fillText(t2.name.toUpperCase().slice(0, 8), 690, top);
   spaced(ctx, 0);
   if (history.length > maxRows) {
-    ctx.fillStyle = "#444"; ctx.font = `400 22px ${MONO}`;
+    ctx.fillStyle = "#8e8e96"; ctx.font = `400 22px ${MONO}`;
     ctx.fillText(`… ${history.length - maxRows} earlier rounds`, W / 2, top + 34);
   }
   const start = top + (history.length > maxRows ? 74 : 44);
   rows.forEach((r, k) => {
     const y = start + k * rowH;
-    ctx.font = `400 26px ${MONO}`; ctx.fillStyle = "#555"; ctx.fillText(String(r.round), 250, y);
+    ctx.font = `400 26px ${MONO}`; ctx.fillStyle = "#8e8e96"; ctx.fillText(String(r.round), 250, y);
     ctx.font = `700 28px ${MONO}`;
     ctx.fillStyle = t1.color; ctx.fillText(`${r.red}`, 470, y);
     ctx.fillStyle = t2.color; ctx.fillText(`${r.black}`, 690, y);
-    ctx.font = `400 20px ${MONO}`; ctx.fillStyle = "#3a3a3a";
+    ctx.font = `400 20px ${MONO}`; ctx.fillStyle = "#8e8e96";
     ctx.fillText(`${r.totals[0]} · ${r.totals[1]}`, 880, y);
   });
   if (!history.length) {
-    ctx.fillStyle = "#444"; ctx.font = `400 26px ${MONO}`; ctx.fillText("No rounds yet", W / 2, top + 60);
+    ctx.fillStyle = "#8e8e96"; ctx.font = `400 26px ${MONO}`; ctx.fillText("No rounds yet", W / 2, top + 60);
   }
 
-  ctx.fillStyle = "#333"; ctx.font = `400 22px ${MONO}`; spaced(ctx, 4);
+  ctx.fillStyle = "#6e6e76"; ctx.font = `400 22px ${MONO}`; spaced(ctx, 4);
   ctx.fillText("hardik510.github.io/365-scoreboard2", W / 2, H - 70);
   return c.toDataURL("image/png");
 }

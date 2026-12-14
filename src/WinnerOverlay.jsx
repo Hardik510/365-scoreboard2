@@ -1,9 +1,10 @@
 import { useMemo, useEffect } from "react";
 import { teamPlayers } from "./teams.js";
+import { T, num } from "./theme.jsx";
 
 const GOLD = "#d4af37";
 const SUITS = ["♠", "♥", "♦", "♣"];
-const MONO = "'Courier New', monospace";
+const MONO = T.font;
 
 const css = `
 @keyframes wo-fade { from { opacity: 0 } to { opacity: 1 } }
@@ -70,7 +71,7 @@ export default function WinnerOverlay({ game, totals, winner, onShare, onNewGame
       ))}
 
       <div style={{ position: "relative", textAlign: "center", width: "100%", maxWidth: "420px" }}>
-        <div className="wo-rise" style={{ ...rise(0.2), color: GOLD, fontSize: "0.7rem", fontWeight: 900, letterSpacing: "0.6em", paddingLeft: "0.6em" }}>
+        <div className="wo-rise" style={{ ...rise(0.2), color: GOLD, fontSize: "0.95rem", fontWeight: 800, letterSpacing: "0.45em", paddingLeft: "0.45em" }}>
           WINNER
         </div>
         <div className="wo-line" style={{
@@ -81,7 +82,7 @@ export default function WinnerOverlay({ game, totals, winner, onShare, onNewGame
 
         <div className="wo-rise wo-name" style={{
           ...rise(0.5),
-          fontSize: "clamp(2.4rem, 13vw, 4rem)", fontWeight: 900, lineHeight: 1.05, letterSpacing: "-0.01em",
+          fontSize: "clamp(2.6rem, 13vw, 4.2rem)", fontWeight: 800, lineHeight: 1.05, letterSpacing: "-0.02em",
           wordBreak: "break-word",
           backgroundImage: `linear-gradient(110deg, ${team.color} 0%, ${team.color} 35%, #fff6d8 50%, ${team.color} 65%, ${team.color} 100%)`,
           backgroundSize: "200% 100%", WebkitBackgroundClip: "text", backgroundClip: "text",
@@ -90,17 +91,17 @@ export default function WinnerOverlay({ game, totals, winner, onShare, onNewGame
           filter: `drop-shadow(0 0 24px ${team.color}55)`,
         }}>{team.name.toUpperCase()}</div>
 
-        <div className="wo-rise" style={{ ...rise(0.8), marginTop: "0.6rem", color: "#bbb", fontSize: "0.85rem" }}>
+        <div className="wo-rise" style={{ ...rise(0.8), marginTop: "0.6rem", color: T.text2, fontSize: "1.05rem" }}>
           {teamPlayers(team)}
         </div>
 
         <div className="wo-rise" style={{ ...rise(1.05), marginTop: "1.8rem", display: "flex", alignItems: "baseline", justifyContent: "center", gap: "1rem" }}>
-          <span style={{ fontSize: "2.6rem", fontWeight: 900, color: team.color }}>{totals[winner]}</span>
-          <span style={{ color: "#444", fontSize: "1.2rem" }}>—</span>
-          <span style={{ fontSize: "1.6rem", fontWeight: 700, color: loser.color, opacity: 0.75 }}>{totals[1 - winner]}</span>
+          <span style={{ fontSize: "2.8rem", fontWeight: 800, color: team.color, ...num }}>{totals[winner]}</span>
+          <span style={{ color: T.text3, fontSize: "1.2rem" }}>—</span>
+          <span style={{ fontSize: "1.8rem", fontWeight: 700, color: loser.color, opacity: 0.85, ...num }}>{totals[1 - winner]}</span>
         </div>
-        <div className="wo-rise" style={{ ...rise(1.15), color: "#555", fontSize: "0.6rem", letterSpacing: "0.3em", marginTop: "0.4rem" }}>
-          {game.rounds.length} ROUNDS · FIRST TO {game.target}
+        <div className="wo-rise" style={{ ...rise(1.15), color: T.text3, fontSize: "0.9rem", marginTop: "0.4rem" }}>
+          {game.rounds.length} rounds · first to {game.target}
         </div>
 
         <div className="wo-line" style={{
@@ -110,10 +111,10 @@ export default function WinnerOverlay({ game, totals, winner, onShare, onNewGame
         }} />
 
         <div className="wo-rise" style={{ ...rise(1.4), display: "grid", gap: "0.55rem" }}>
-          <button onClick={onShare} style={btnStyle(GOLD, "#0d0d0d")}>SHARE RESULT</button>
+          <button onClick={onShare} style={btnStyle(GOLD, "#0d0d0d")}>Share result</button>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.55rem" }}>
-            <button onClick={onNewGame} style={btnStyle("#e8e8e8", "#0d0d0d")}>NEW GAME</button>
-            <button onClick={onClose} style={btnStyle("transparent", "#888", "1px solid #333")}>CLOSE</button>
+            <button onClick={onNewGame} style={btnStyle("#e8e8e8", "#0d0d0d")}>New game</button>
+            <button onClick={onClose} style={btnStyle("transparent", T.text2, `1px solid ${T.border}`)}>Close</button>
           </div>
         </div>
       </div>
@@ -122,6 +123,6 @@ export default function WinnerOverlay({ game, totals, winner, onShare, onNewGame
 }
 
 const btnStyle = (bg, color, border = "none") => ({
-  background: bg, color, border, borderRadius: "8px", padding: "0.85rem",
-  fontSize: "0.7rem", fontWeight: 900, letterSpacing: "0.2em", cursor: "pointer", fontFamily: MONO,
+  background: bg, color, border, borderRadius: "10px", padding: "0.9rem", minHeight: "50px",
+  fontSize: "1rem", fontWeight: 700, letterSpacing: "0.02em", cursor: "pointer", fontFamily: MONO,
 });
